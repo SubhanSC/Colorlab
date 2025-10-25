@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Codes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <button id="themeToggle" class="theme-btn">Dark Mode</button>
+        </header>
+
+        <section class="search-section">
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search color name or code...">
+                <button id="searchButton">Search</button>
+            </div>
+        </section>
+
+        <section class="color-picker-section">
+            <h2>Color Picker</h2>
+            <div class="color-picker-container">
+                <div class="color-picker-wrapper">
+                    <input type="color" id="colorPicker" value="#ff0000">
+                    <div class="color-preview-large" id="colorPreview">
+                        <div class="selected-color" id="selectedColor"></div>
+                    </div>
+                </div>
+                <div class="color-info-panel">
+                    <div class="color-codes-display">
+                        <div class="code-item">
+                            <span class="code-label">HEX:</span>
+                            <span class="code-value" id="hexCode">#FF0000</span>
+                            <button class="copy-btn" data-code="hex">Copy</button>
+                        </div>
+                        <div class="code-item">
+                            <span class="code-label">RGB:</span>
+                            <span class="code-value" id="rgbCode">rgb(255, 0, 0)</span>
+                            <button class="copy-btn" data-code="rgb">Copy</button>
+                        </div>
+                        <div class="code-item">
+                            <span class="code-label">HSL:</span>
+                            <span class="code-value" id="hslCode">hsl(0, 100%, 50%)</span>
+                            <button class="copy-btn" data-code="hsl">Copy</button>
+                        </div>
+                    </div>
+                    <div class="color-sliders">
+                        <div class="slider-group">
+                            <label for="redSlider">Red: <span id="redValue">255</span></label>
+                            <input type="range" id="redSlider" min="0" max="255" value="255" class="slider">
+                        </div>
+                        <div class="slider-group">
+                            <label for="greenSlider">Green: <span id="greenValue">0</span></label>
+                            <input type="range" id="greenSlider" min="0" max="255" value="0" class="slider">
+                        </div>
+                        <div class="slider-group">
+                            <label for="blueSlider">Blue: <span id="blueValue">0</span></label>
+                            <input type="range" id="blueSlider" min="0" max="255" value="0" class="slider">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contrast-section">
+            <h2>Contrast Calculator</h2>
+            <div class="contrast-container">
+                <div class="contrast-colors">
+                    <div class="contrast-color">
+                        <input type="color" id="foregroundColor" value="#000000">
+                        <span>Text Color</span>
+                    </div>
+                    <div class="contrast-color">
+                        <input type="color" id="backgroundColor" value="#ffffff">
+                        <span>Background Color</span>
+                    </div>
+                </div>
+                <div class="contrast-result" id="contrastResult">
+                    <div class="contrast-ratio">Contrast Ratio: --</div>
+                    <div class="accessibility">WCAG: --</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="gradient-section">
+            <h2>Gradient Generator</h2>
+            <div class="gradient-controls">
+                <div class="gradient-colors">
+                    <input type="color" id="gradientColor1" value="#ff0000">
+                    <input type="color" id="gradientColor2" value="#0000ff">
+                </div>
+                <select id="gradientDirection">
+                    <option value="to right">To Right</option>
+                    <option value="to left">To Left</option>
+                    <option value="to bottom">To Bottom</option>
+                    <option value="to top">To Top</option>
+                    <option value="45deg">45deg</option>
+                    <option value="135deg">135deg</option>
+                </select>
+                <button id="generateGradient">Generate Gradient</button>
+            </div>
+            <div class="gradient-preview" id="gradientPreview"></div>
+            <div class="gradient-codes">
+                <code id="gradientCode">background: linear-gradient(to right, #ff0000, #0000ff);</code>
+                <button class="copy-btn" data-target="gradientCode">Copy</button>
+            </div>
+        </section>
+
+        <section class="palette-section">
+            <h2>Color Palettes</h2>
+            <div class="palette-controls">
+                <button id="generatePalette" class="generate-btn">Random Palette</button>
+            </div>
+            <div class="palette-container" id="paletteContainer"></div>
+        </section>
+
+        <section class="color-categories" id="colorCategories"></section>
+
+        <footer>
+            <p>© 2024 Color Codes</p>
+        </footer>
+    </div>
+
+    <div class="copy-notification" id="copyNotification">Copied!</div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
